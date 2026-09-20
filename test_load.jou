@@ -1,0 +1,4 @@
+; 测试加载文件
+/file read-case-data "D:\p1.dat.h5"
+/report/summary
+/exit yes

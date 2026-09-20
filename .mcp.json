@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "fluent": {
+      "command": "D:\\ai-fluent\\run_fluent_mcp.bat",
+      "description": "ANSYS Fluent PyFluent MCP - AI 辅助设置",
+      "env": {}
+    },
+    "ansys_unified": {
+      "command": "D:\\ai-fluent\\run_ansys_bridge.bat",
+      "description": "ANSYS automatic wwj - 本地作业桥（提交 Python SDK 脚本作业）",
+      "env": {}
+    }
+  }
+}

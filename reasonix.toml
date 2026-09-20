@@ -1,0 +1,43 @@
+[permissions]
+allow = ["Bash(Test-Path D:\\Program Files\\ANSYS Inc\\v242\\fluent\\ntbin\\win64\\fluent.exe:*)", "Bash(Get-ChildItem \"D:\\Program Files\\ANSYS Inc\\v242\\fluent\" -Recurse -Depth 2 -Filter *.exe | Select-Object FullName)", "Bash(New-Item -Path:*)", "Bash(cd \"D:\\ai-fluent\\fluent-mcp-server\" && npm init -y)", "Edit", "install_source", "Bash(cmd /c:*)", "Bash=cmd /c \"chcp 65001 >nul && dir D:\\4cz-1xinGeom.* /b\" 2>&1", "Bash=cmd /c \"chcp 65001 >nul && dir /b /s D:\\ai-fluent\\*.jou 2>&1\"", "Bash=cmd /c \"chcp 65001 >nul && dir /b D:\\udf\" 2>&1", "Bash=cmd /c \"chcp 65001 >nul && dir /b D:\\ai-fluent\\record_udf*.jou\" 2>&1", "Bash=cmd /c \"chcp 65001 >nul && copy /y D:\\ai-fluent\\wind_profile.c D:\\udf\\wind_profile.c\" 2>&1", "Bash=cmd /c \"chcp 65001 >nul && dir /b D:\\ai-fluent\\we* 2>&1\"", "Bash=cmd /c \"chcp 65001 >nul && dir /b /a D:\\udf\\libudf 2>&1 && echo --- && dir /b /a D:\\udf\\libudf\\win64\\3ddp_host 2>&1\"", "Bash=Start-Sleep -Seconds 30; cmd /c \"chcp 65001 >nul && dir /b D:\\udf\\libudf\\win64\\3ddp_host 2>&1\"", "Bash=cmd /c \"chcp 65001 >nul && dir /b /a D:\\udf 2>&1 && echo ---Fluent CONSOLE---\""]
+
+[[plugins]]
+name    = "fluent"
+command = "D:\\ai-fluent\\run_fluent_mcp.bat"
+
+[[plugins]]
+name    = "ansys_unified"
+command = "D:\\ai-fluent\\run_ansys_bridge.bat"
+[[providers]]
+name        = "deepseek-flash"
+kind        = "openai"
+base_url    = "https://api.deepseek.com"
+models      = ["deepseek-v4-flash", "deepseek-v4-flash-vision-exp"]
+default     = "deepseek-v4-flash"
+api_key_env = "DEEPSEEK_API_KEY"
+balance_url = "https://api.deepseek.com/user/balance"
+context_window = 1000000
+price       = { cache_hit = 0.014, input = 0.44, output = 1.32, currency = "$" }
+prices      = { "deepseek-v4-flash-vision-exp" = { cache_hit = 0.014, input = 0.44, output = 1.32, currency = "$" } }
+billing_currency = "USD"
+thinking    = "enabled"
+vision_models = ["deepseek-v4-flash-vision-exp"]
+web_search  = true
+supported_efforts = ["disabled", "low", "high", "max"]
+default_effort    = "high"
+
+[[providers]]
+name        = "deepseek-pro"
+kind        = "openai"
+base_url    = "https://api.deepseek.com"
+model       = "deepseek-v4-pro"
+api_key_env = "DEEPSEEK_API_KEY"
+balance_url = "https://api.deepseek.com/user/balance"
+context_window = 1000000
+price       = { cache_hit = 0.044, input = 1.32, output = 3.96, currency = "$" }
+billing_currency = "USD"
+thinking    = "enabled"
+web_search  = true
+supported_efforts = ["disabled", "low", "high", "max"]
+default_effort    = "high"
+

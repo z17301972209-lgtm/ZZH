@@ -1,0 +1,14 @@
+/file read-case "D:\p1.cas.h5"
+/file read-data "D:\p1.dat.h5"
+
+; 输出仿真摘要
+/report/summary yes
+
+; 输出关键结果
+/report/surface-integrals mass-flow-rate ()
+/report/forces ()
+/report/fluxes ()
+
+; 输出到文件
+/file write-settings "D:\ai-fluent\results.txt" yes
+/exit yes

@@ -1,0 +1,4 @@
+/define/boundary-conditions velocity-inlet inlet mixture velocity-specification-method magnitude-normal-to-boundary
+/define/boundary-conditions velocity-inlet inlet mixture velocity-magnitude 0.1
+/define/boundary-conditions velocity-inlet inlet mixture temperature 323.15
+/exit yes
